@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #faf7f2;
+  --paper-2: #f2ede4;
+  --ink: #15110e;
+  --ink-2: #4a423b;
+  --muted: #8a7f74;
+  --line: #e4ddd1;
+  --amber: #f0a30a;
+  --amber-deep: #c77d00;
+  --ember: #e4572e;
+  --sage: #3f6b5a;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-amber: var(--amber);
+  --color-amber-deep: var(--amber-deep);
+  --color-ember: var(--ember);
+  --color-sage: var(--sage);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --radius-xl2: 1.25rem;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.font-display { font-family: var(--font-display); font-optical-sizing: auto; }
+::selection { background: var(--amber); color: var(--ink); }
+
+:focus-visible { outline: 2px solid var(--amber-deep); outline-offset: 2px; border-radius: 4px; }
+
+/* Brand: stroke-draw reveal */
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes glow { 0%,100% { opacity: .55; transform: scale(1); } 50% { opacity: .9; transform: scale(1.06); } }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+
+.logo-draw path { stroke-dasharray: 120; stroke-dashoffset: 120; animation: draw 1s cubic-bezier(.65,0,.35,1) forwards; }
+.logo-draw path:nth-child(2) { animation-delay: .12s; }
+.logo-draw path:nth-child(3) { animation-delay: .24s; }
+.logo-draw path:nth-child(4) { animation-delay: .36s; }
+.glow { animation: glow 5s ease-in-out infinite; }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+.rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+.flow-line { stroke-dasharray: 6 6; animation: flow 1.2s linear infinite; }
+.skeleton {
+  background: linear-gradient(90deg, var(--paper-2) 30%, #fff 50%, var(--paper-2) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .logo-draw path { stroke-dashoffset: 0; }
+}
+
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
