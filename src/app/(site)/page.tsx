@@ -1,10 +1,21 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getCategories, getHomepage } from "@/lib/data";
-import { DiscoveryArt, ClickFlowArt } from "@/components/ui/Art";
+import { ClickFlowArt, SparkleGlyph } from "@/components/ui/Art";
+import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
+import { HeroShowcase } from "@/components/ui/HeroShowcase";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProductCard } from "@/components/site/ProductCard";
 import { cn } from "@/lib/utils";
+
+const PILLARS = [
+  "Hand-vetted everyday essentials",
+  "Direct links to trusted retailers",
+  "Zero clutter, zero markup",
+  "Updated daily by our editors",
+  "Side-by-side product comparisons",
+  "Curated gift guides & seasonal picks",
+];
 
 export const revalidate = 60;
 
@@ -17,20 +28,35 @@ export default async function Home() {
   return (
     <>
       <section className="relative overflow-hidden grain">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
+        <HeroBackdrop />
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
           <div className="rise">
-            <p className="text-xs font-semibold uppercase tracking-[.22em] text-amber-deep">Independent product discovery</p>
+            <p className="inline-flex items-center gap-2 rounded-full border border-amber-deep/20 bg-white/70 px-3 py-1 text-xs font-semibold uppercase tracking-[.2em] text-amber-deep backdrop-blur-sm">
+              <SparkleGlyph className="h-3.5 w-3.5" />
+              Independent product discovery
+            </p>
             <h1 className="mt-4 font-display text-5xl leading-[1.04] md:text-7xl">{hero?.title ?? "Find products actually worth buying."}</h1>
             <p className="mt-5 max-w-lg text-lg text-ink-2">{hero?.subtitle ?? "Hand-picked finds for home and everyday life. No checkout, no clutter. Just good products, linked to trusted retailers."}</p>
-            <form action="/search" className="mt-8 flex max-w-md items-center gap-2 rounded-full border border-ink/15 bg-white p-1.5 pl-5 shadow-sm focus-within:border-ink">
+            <form action="/search" className="mt-8 flex max-w-md items-center gap-2 rounded-full border border-ink/15 bg-white/95 p-1.5 pl-5 shadow-sm backdrop-blur-sm focus-within:border-ink">
               <label htmlFor="hq" className="sr-only">Search products</label>
               <input id="hq" name="q" placeholder="Try “kitchen organiser”" className="w-full bg-transparent text-sm outline-none" />
               <button className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-amber-deep">Search</button>
             </form>
           </div>
-          <DiscoveryArt className="mx-auto w-full max-w-lg" />
+          <HeroShowcase />
         </div>
       </section>
+
+      <div aria-hidden="true" className="overflow-hidden border-y border-line bg-paper-2/70 py-3">
+        <div className="marquee-track gap-8 text-xs font-medium uppercase tracking-[.18em] text-ink-2">
+          {[...PILLARS, ...PILLARS].map((label, i) => (
+            <span key={i} className="inline-flex shrink-0 items-center gap-3">
+              <SparkleGlyph className="h-3.5 w-3.5 text-amber-deep" />
+              {label}
+            </span>
+          ))}
+        </div>
+      </div>
 
       {rest.length === 0 && (
         <section className="mx-auto max-w-7xl px-5 py-10">
