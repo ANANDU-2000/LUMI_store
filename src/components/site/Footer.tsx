@@ -26,7 +26,7 @@ export function Footer() {
       </div>
       <div className="border-t border-paper/10">
         <p className="mx-auto max-w-7xl px-5 py-6 text-xs leading-relaxed text-paper/50">
-          LUMI earns a commission from qualifying purchases made through links on this site, at no extra cost to you. As an Amazon Associate, LUMI earns from qualifying purchases once approved. Prices and availability are set by retailers and can change. © {new Date().getFullYear()} LUMI.
+          LUMI earns a commission from qualifying purchases made through links on this site, at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. Prices and availability are set by retailers and can change. © {new Date().getFullYear()} LUMI.
         </p>
       </div>
     </footer>

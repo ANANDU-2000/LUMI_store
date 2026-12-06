@@ -65,7 +65,7 @@ export default async function ProductPage({ params }: P) {
           <div className="mt-6 space-y-3">
             {retailers.length ? retailers.map((r) => (
               <a key={r.id} href={`/go/${p.id}?link=${r.id}`} rel="sponsored nofollow noopener" target="_blank" className="flex items-center justify-between rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-paper transition-colors hover:bg-amber-deep">
-                <span>View on {r.retailer}{r.market === "US" ? " (US)" : " (India)"}</span><ExternalLink className="h-4 w-4" aria-hidden />
+                <span>View on {r.retailer}{r.market === "US" ? " (US)" : " (India)"} <span className="opacity-75 font-normal">(paid link)</span></span><ExternalLink className="h-4 w-4" aria-hidden />
               </a>
             )) : <p className="rounded-2xl border border-dashed border-line p-4 text-sm text-muted">No retailer link is available for this product right now.</p>}
           </div>
